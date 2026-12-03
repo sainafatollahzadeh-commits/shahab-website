@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<title>دکتر شهاب یوسفی | روان‌درمانگر و روانشناس بالینی</title>
+<meta name="description" content="دکتر شهاب یوسفی، روان‌درمانگر و روانشناس بالینی با تخصص در سوگ، تروما و اختلالات شخصیت. رزرو جلسه، کارگاه‌ها، کتاب‌ها و مقالات."/>
+<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
+@font-face{font-family:'Vazirmatn';src:url('/fonts/Vazirmatn-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('/fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--black:#F3EFEA;--white:#1E2D3D;--mid:#9FB7C9;--light:#3A5266;--bg:#263B4E;--gold:#D9C2A0;--blue:#5FA8D3;--surface:#33495E;--surface2:#2A3C4F;--text2:#C7D8E3;--ink:#15212C}
 body{font-family:'Vazirmatn',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;direction:rtl}
@@ -712,7 +715,7 @@ footer{padding:3.5rem 3.5rem 1.8rem;background:var(--bg)}
   </div>
   <section class="articles" style="padding-top:3rem">
     <div class="section-header"><div class="section-title-row"><div class="clock-anim" aria-hidden="true"></div><h2 class="section-title">تاریخ روانکاوی</h2></div></div>
-    <div class="page-notes-box"><textarea id="notes-history" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.history=this.value" readonly></textarea></div>
+    <div class="page-notes-box"><textarea id="notes-history" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.history=this.value;saveSettings()" readonly></textarea></div>
     <div class="articles-grid" id="psycho-history-grid"></div>
   </section>
 </div>
@@ -725,7 +728,7 @@ footer{padding:3.5rem 3.5rem 1.8rem;background:var(--bg)}
   </div>
   <section class="books" style="padding-top:3rem">
     <div class="section-header"><div class="section-title-row"><div class="book-anim" aria-hidden="true"><div class="ba-half ba-left"></div><div class="ba-half ba-right"></div><div class="ba-page"></div></div><h2 class="section-title">خلاصه کتاب‌ها</h2></div></div>
-    <div class="page-notes-box"><textarea id="notes-books" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.books=this.value" readonly></textarea></div>
+    <div class="page-notes-box"><textarea id="notes-books" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.books=this.value;saveSettings()" readonly></textarea></div>
     <div class="books-grid" id="books-grid"></div>
   </section>
 </div>
@@ -738,7 +741,7 @@ footer{padding:3.5rem 3.5rem 1.8rem;background:var(--bg)}
   </div>
   <section class="articles" style="padding-top:3rem">
     <div class="section-header"><div class="section-title-row"><div class="pages-anim" aria-hidden="true"><div class="pa-staple"></div><div class="pa-sheet pa-1"></div><div class="pa-sheet pa-2"></div></div><h2 class="section-title">مقالات و یادداشت‌ها</h2></div></div>
-    <div class="page-notes-box"><textarea id="notes-articles" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.articles=this.value" readonly></textarea></div>
+    <div class="page-notes-box"><textarea id="notes-articles" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.articles=this.value;saveSettings()" readonly></textarea></div>
     <div class="articles-grid" id="articles-grid"></div>
   </section>
 </div>
@@ -751,7 +754,7 @@ footer{padding:3.5rem 3.5rem 1.8rem;background:var(--bg)}
   </div>
   <section class="books" style="padding-top:3rem">
     <div class="section-header"><div class="section-title-row"><div class="write-anim" aria-hidden="true"><div class="wa-paper"></div><div class="wa-line wa-l1"><span></span></div><div class="wa-line wa-l2"><span></span></div><div class="wa-line wa-l3"><span></span></div><div class="wa-pen"></div></div><h2 class="section-title">کارگاه‌ها</h2></div></div>
-    <div class="page-notes-box"><textarea id="notes-workshops" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.workshops=this.value" readonly></textarea></div>
+    <div class="page-notes-box"><textarea id="notes-workshops" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.workshops=this.value;saveSettings()" readonly></textarea></div>
     <div class="books-grid" id="workshops-grid"></div>
   </section>
 </div>
@@ -764,7 +767,7 @@ footer{padding:3.5rem 3.5rem 1.8rem;background:var(--bg)}
   </div>
   <section class="books" style="padding-top:3rem">
     <div class="section-header"><div class="section-title-row"><div class="film-anim" aria-hidden="true"><div class="fa-strip"><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div><div class="fa-frame"><div class="fa-pic"></div></div></div></div><h2 class="section-title">تحلیل فیلم</h2></div></div>
-    <div class="page-notes-box"><textarea id="notes-films" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.films=this.value" readonly></textarea></div>
+    <div class="page-notes-box"><textarea id="notes-films" placeholder="یادداشت‌ها یا توضیحات خود را درباره این صفحه اینجا بنویسید..." oninput="pageNotes.films=this.value;saveSettings()" readonly></textarea></div>
     <div class="books-grid" id="films-grid"></div>
   </section>
 </div>
@@ -1021,81 +1024,102 @@ let grief=[
 let registerCurrentWorkshopId=null;
 let qBuilderDraft=[]; // working copy while editing questions in admin modal
 
-/* ======= FIREBASE ======= */
-const firebaseConfig={
-  apiKey:"AIzaSyAgd9i97UqiW-Gk_S5uwam3YuWRi_wy31Q",
-  authDomain:"shahab-yousefi-website.firebaseapp.com",
-  projectId:"shahab-yousefi-website",
-  storageBucket:"shahab-yousefi-website.firebasestorage.app",
-  messagingSenderId:"260026508132",
-  appId:"1:260026508132:web:b1b775ee8bc56da1edd071"
-};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
-
-function fbSet(colName,item){
-  return db.collection(colName).doc(String(item.id)).set(item).catch(e=>console.error('fbSet',colName,e));
+/* ======= SERVER API ======= */
+const COL_OF={book:'books',article:'articles',history:'psychoHistory',workshop:'workshops',film:'films'};
+let sitePhotos={hero:'',heroPos:30,bio:'',bioPos:{x:50,y:50}};
+async function api(method,url,body){
+  const opt={method,headers:{},credentials:'same-origin'};
+  if(body!==undefined){opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(body);}
+  const res=await fetch(url,opt);
+  let data=null;try{data=await res.json();}catch(e){}
+  if(!res.ok){const err=new Error((data&&data.error)||('HTTP '+res.status));err.status=res.status;throw err;}
+  return data;
 }
-function fbDelete(colName,id){
-  return db.collection(colName).doc(String(id)).delete().catch(e=>console.error('fbDelete',colName,e));
+function apiFail(e){
+  console.error(e);
+  if(e&&e.status===401&&isAdmin){setAdmin(false);alert('نشست مدیریت منقضی شده است. لطفاً دوباره وارد شوید؛ آخرین تغییر ذخیره نشد.');return;}
+  alert('ذخیره روی سرور انجام نشد. اتصال اینترنت را بررسی کرده و دوباره امتحان کنید.\n'+((e&&e.message)||''));
 }
-function fbDocToItem(doc){
-  const data=doc.data();
-  const numId=Number(doc.id);
-  return {...data,id:Number.isNaN(numId)?doc.id:numId};
+/* Saves an item; the server returns it with uploaded images swapped for /uploads/ URLs. */
+function saveItem(colName,item){
+  const{registrations,...data}=item;
+  return api('PUT',`/api/items/${colName}/${encodeURIComponent(item.id)}`,data)
+    .then(saved=>{if(saved)Object.assign(item,saved);})
+    .catch(apiFail);
 }
-async function fbSeedIfEmpty(colName,seedArr,strip){
-  const snap=await db.collection(colName).limit(1).get();
-  if(!snap.empty)return;
-  const batch=db.batch();
-  seedArr.forEach(item=>{
-    const data=strip?strip(item):item;
-    batch.set(db.collection(colName).doc(String(item.id)),data);
-  });
-  await batch.commit();
+function deleteItem(colName,id){
+  return api('DELETE',`/api/items/${colName}/${encodeURIComponent(id)}`).catch(apiFail);
 }
-async function fbLoadCollection(colName){
-  const snap=await db.collection(colName).get();
-  return snap.docs.map(fbDocToItem);
+function updateReg(wid,r){
+  return api('PUT',`/api/workshops/${wid}/registrations/${r.id}`,{status:r.status,sessionLink:r.sessionLink||'',sessionInfo:r.sessionInfo||''}).catch(apiFail);
 }
-async function loadWorkshopRegistrations(w){
-  try{
-    const snap=await db.collection('workshops').doc(String(w.id)).collection('registrations').get();
-    w.registrations=snap.docs.map(fbDocToItem);
-  }catch(e){
-    console.error('loadWorkshopRegistrations',e);
-    w.registrations=w.registrations||[];
+/* Uploads one image/video file and resolves to its public URL. */
+async function uploadFile(file){
+  const res=await fetch('/api/upload',{method:'POST',credentials:'same-origin',headers:{'Content-Type':file.type||'application/octet-stream','X-Requested-With':'upload'},body:file});
+  let data=null;try{data=await res.json();}catch(e){}
+  if(!res.ok){const err=new Error((data&&data.error)||('HTTP '+res.status));err.status=res.status;throw err;}
+  return data.url;
+}
+let settingsTimer=null;
+function collectSettings(){return{S,bioSections,pageNotes,photos:sitePhotos};}
+function saveSettingsNow(){
+  clearTimeout(settingsTimer);settingsTimer=null;
+  if(!isAdmin)return Promise.resolve(false);
+  return api('PUT','/api/settings',collectSettings()).then(()=>true).catch(e=>{apiFail(e);return false;});
+}
+/* Debounced save for frequent edits (typing in notes, dragging photos). */
+function saveSettings(){
+  if(!isAdmin)return;
+  clearTimeout(settingsTimer);
+  settingsTimer=setTimeout(saveSettingsNow,700);
+}
+window.addEventListener('beforeunload',e=>{if(settingsTimer){saveSettingsNow();e.preventDefault();}});
+/* Element ids that display each inline-editable setting (see EM below). */
+const S_IDS={eyebrow:'hero-eyebrow',sub:'hero-sub',cta:'hero-cta-btn','about-h':'about-heading','about-p1':'about-p1','about-p2':'about-p2','cta-h':'cta-h','cta-p':'cta-p','nl-h':'nl-h','nl-p':'nl-p','tg-text':'tg-text','tg-id':'tg-id-box','tg-h':'tg-h','grief-intro':'grief-intro-text','grief-img-caption':'grief-img-caption','about-website-h':'about-website-h','about-website-text':'about-website-text'};
+/* Until the admin saves settings once, the page's own HTML text is the source of truth. */
+function syncSettingsFromPage(){
+  for(const[k,id]of Object.entries(S_IDS)){const el=gi(id);if(el&&el.textContent.trim())S[k]=el.textContent.trim();}
+  const l1=gi('h-l1'),em=gi('h-em'),l2=gi('h-l2');
+  if(l1)S.h1=l1.textContent;if(em)S.hem=em.textContent;if(l2)S.h2=l2.textContent;
+}
+function showPhoto(imgId,phId,src){
+  const img=gi(imgId),ph=gi(phId);if(!img)return;
+  if(src){img.src=src;img.style.display='block';if(ph)ph.style.display='none';}
+  else{img.removeAttribute('src');img.style.display='none';if(ph)ph.style.display='';}
+}
+function applySettings(st){
+  if(st){
+    if(st.S)Object.assign(S,st.S);
+    if(Array.isArray(st.bioSections))bioSections=st.bioSections;
+    if(st.pageNotes)Object.assign(pageNotes,st.pageNotes);
+    if(st.photos)sitePhotos={...sitePhotos,...st.photos};
+    for(const k of Object.keys(S_IDS))if(typeof S[k]==='string')setText(S_IDS[k],S[k]);
+    setText('h-l1',S.h1);setText('h-em',S.hem);setText('h-l2',S.h2);
   }
+  const tg=gi('lnk2-tg'),li=gi('lnk2-li'),ig=gi('lnk2-ig');
+  if(tg)tg.href=S.tg||'#';if(li)li.href=S.li||'#';if(ig)ig.href=S.ig||'#';
+  ['history','books','articles','workshops','films'].forEach(n=>{const el=gi('notes-'+n);if(el)el.value=pageNotes[n]||'';});
+  showPhoto('grief-img','grief-img-ph',S['grief-img']);
+  showPhoto('hero-photo','hero-photo-ph',sitePhotos.hero);
+  showPhoto('hero-prev-ap','hero-ph-ap',sitePhotos.hero);
+  const hp=gi('hero-photo');if(hp)hp.style.objectPosition=`center ${sitePhotos.heroPos}%`;
+  showPhoto('bio-photo','bio-photo-ph',sitePhotos.bio);
+  bioPhotoPos={...sitePhotos.bioPos};
+  const bp=gi('bio-photo');if(bp)bp.style.objectPosition=`${bioPhotoPos.x}% ${bioPhotoPos.y}%`;
 }
-async function loadAllFromFirestore(){
+async function loadAll(){
   try{
-    await fbSeedIfEmpty('books',books);
-    await fbSeedIfEmpty('films',films);
-    await fbSeedIfEmpty('articles',articles);
-    await fbSeedIfEmpty('psychoHistory',psychoHistory);
-    await fbSeedIfEmpty('workshops',workshops,w=>{const{registrations,...rest}=w;return rest;});
-    await fbSeedIfEmpty('grief',grief);
-    books=await fbLoadCollection('books');
-    films=await fbLoadCollection('films');
-    articles=await fbLoadCollection('articles');
-    psychoHistory=await fbLoadCollection('psychoHistory');
-    workshops=await fbLoadCollection('workshops');
-    if(isAdmin)for(const w of workshops)await loadWorkshopRegistrations(w);
-    renderAll();renderAPBooks();renderAPArticles();renderAPPsychoHistory();renderAPWorkshops();renderAPFilms();
+    const d=await api('GET','/api/data');
+    setAdmin(!!d.admin);
+    books=d.books||[];films=d.films||[];articles=d.articles||[];psychoHistory=d.psychoHistory||[];
+    workshops=(d.workshops||[]).map(w=>({...w,registrations:(d.registrations&&d.registrations[String(w.id)])||[]}));
+    grief=d.grief||[];
+    applySettings(d.settings);
+    renderAll();
+    if(isAdmin){renderAPBooks();renderAPArticles();renderAPPsychoHistory();renderAPWorkshops();renderAPFilms();renderAPGrief();}
   }catch(e){
-    console.error('Firestore load failed, keeping local defaults',e);
+    console.error('Could not load site data, keeping built-in defaults',e);
   }
-}
-async function loadGrief(){
-  try{
-    let q=db.collection('grief');
-    if(!isAdmin)q=q.where('replied','==',true);
-    const snap=await q.get();
-    grief=snap.docs.map(fbDocToItem);
-  }catch(e){console.error('loadGrief',e);}
-  renderGrief();
-  if(isAdmin)renderAPGrief();
 }
 /* ======= CONTENT PROTECTION (books/articles/history/film-analysis) ======= */
 document.addEventListener('contextmenu',e=>{
@@ -1234,24 +1258,27 @@ function doLogin(){
   const email=gv('email-input'),pw=gi('pw-input').value;
   const errEl=gi('login-err');
   if(!email||!pw){errEl.textContent='ایمیل و رمز عبور را وارد کنید';errEl.classList.remove('hidden');return;}
-  auth.signInWithEmailAndPassword(email,pw).then(()=>{
+  api('POST','/api/login',{email,password:pw}).then(()=>{
     cancelLogin();
-  }).catch(()=>{
-    errEl.textContent='ایمیل یا رمز عبور اشتباه است';
+    loadAll();
+  }).catch(e=>{
+    errEl.textContent=e.status===401?'ایمیل یا رمز عبور اشتباه است':(e.message||'خطا در ورود');
     errEl.classList.remove('hidden');
   });
 }
-function doLogout(){auth.signOut();}
-auth.onAuthStateChanged(user=>{
-  isAdmin=!!user;
+function doLogout(){
+  const finish=()=>{setAdmin(false);loadAll();};
+  if(settingsTimer)saveSettingsNow().finally(()=>api('POST','/api/logout').finally(finish));
+  else api('POST','/api/logout').finally(finish);
+}
+function setAdmin(v){
+  isAdmin=v;
   gi('admin-bar').classList.toggle('hidden',!isAdmin);
   if(!isAdmin)gi('admin-panel').classList.add('hidden');
   document.body.classList.toggle('admin-mode',isAdmin);
   setNotesReadonly();
-  loadGrief();
-  if(isAdmin)workshops.forEach(w=>loadWorkshopRegistrations(w).then(()=>renderAPWorkshops()));
   renderAll();
-});
+}
 function setNotesReadonly(){
   ['history','books','articles','workshops','films'].forEach(n=>{
     const el=gi('notes-'+n);if(!el)return;
@@ -1318,7 +1345,7 @@ function openBio(){
 }
 function renderBioContent(){
   const introHtml=`<div class="bio-section bio-intro-box">
-    <textarea id="bio-intro-input" placeholder="یادداشت یا توضیح آزاد..." oninput="S.bioIntro=this.value" ${isAdmin?'':'readonly'} style="width:100%;min-height:70px;padding:.8rem 1rem;border:none;border-radius:6px;font-family:'Vazirmatn',sans-serif;font-size:.88rem;line-height:1.9;direction:rtl;text-align:right;resize:vertical;background:${isAdmin?'var(--surface)':'var(--surface2)'}">${esc(S.bioIntro)}</textarea>
+    <textarea id="bio-intro-input" placeholder="یادداشت یا توضیح آزاد..." oninput="S.bioIntro=this.value;saveSettings()" ${isAdmin?'':'readonly'} style="width:100%;min-height:70px;padding:.8rem 1rem;border:none;border-radius:6px;font-family:'Vazirmatn',sans-serif;font-size:.88rem;line-height:1.9;direction:rtl;text-align:right;resize:vertical;background:${isAdmin?'var(--surface)':'var(--surface2)'}">${esc(S.bioIntro)}</textarea>
   </div>`;
   const sectionsHtml=bioSections.map((s,i)=>`
     <div class="bio-section">
@@ -1333,11 +1360,13 @@ function renderBioContent(){
 }
 function addBioSection(){
   bioSections.push({t:'بخش جدید',p:''});
+  saveSettingsNow();
   renderBioContent();
 }
 function delBioSection(i){
   if(!confirm('این بخش حذف شود؟'))return;
   bioSections.splice(i,1);
+  saveSettingsNow();
   renderBioContent();
 }
 function editBioSection(i,field){
@@ -1355,7 +1384,7 @@ function saveBio(){
     if(t&&t.value.trim())bioSections[i].t=t.value.trim();
     if(p&&p.value.trim())bioSections[i].p=p.value.trim();
   }
-  alert('بیوگرافی ذخیره شد!');
+  saveSettingsNow().then(ok=>{if(ok)alert('بیوگرافی ذخیره شد!');});
 }
 
 /* ======= DETAIL PAGE ======= */
@@ -1464,20 +1493,31 @@ function dpInlineEdit(field){
   gi('edit-modal').classList.remove('hidden');
   setTimeout(()=>{const el=gi('mv');if(el)el.focus();},80);
 }
+/* Uploads an <input type=file> selection; resets the input so the same file can be picked again. */
+function uploadFromInput(e){
+  const f=e.target.files[0];e.target.value='';
+  if(!f)return Promise.resolve(null);
+  return uploadFile(f).catch(err=>{apiFail(err);return null;});
+}
 function dpImgUpload(e){
-  const f=e.target.files[0];if(!f||!dpCurrent)return;
-  const r=new FileReader();r.onload=ev=>{
-    const src=ev.target.result;gi('dp-img').src=src;gi('dp-img').style.display='block';gi('dp-img-ph').style.display='none';
-    const item=getDpItem(dpCurrent.type,dpCurrent.id);
-    if(item){item.img=src;renderBooks();renderArticles();renderPsychoHistory();renderWorkshops();renderFilms();}
-  };r.readAsDataURL(f);
+  if(!dpCurrent)return;
+  const cur={...dpCurrent};
+  uploadFromInput(e).then(url=>{
+    if(!url)return;
+    const item=getDpItem(cur.type,cur.id);if(!item)return;
+    item.img=url;saveItem(COL_OF[cur.type],item);
+    if(dpCurrent&&dpCurrent.type===cur.type&&dpCurrent.id===cur.id)showPhoto('dp-img','dp-img-ph',url);
+    renderBooks();renderArticles();renderPsychoHistory();renderWorkshops();renderFilms();
+  });
 }
 function handleBioPhoto(e){
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=ev=>{
-    const img=gi('bio-photo');img.src=ev.target.result;img.style.display='block';gi('bio-photo-ph').style.display='none';
-    bioPhotoPos.x=50;bioPhotoPos.y=50;img.style.objectPosition='50% 50%';
-  };r.readAsDataURL(f);
+  uploadFromInput(e).then(url=>{
+    if(!url)return;
+    sitePhotos.bio=url;sitePhotos.bioPos={x:50,y:50};
+    showPhoto('bio-photo','bio-photo-ph',url);
+    setBioPhotoPos(50,50);
+    saveSettingsNow();
+  });
 }
 let bioPhotoPos={x:50,y:50};
 function setBioPhotoPos(x,y){
@@ -1497,43 +1537,46 @@ function initBioPhotoDrag(){
     dragging=true;startX=e.clientX;startY=e.clientY;startPos={...bioPhotoPos};e.preventDefault();
   });
   window.addEventListener('mousemove',e=>{if(dragging)move(e.clientX,e.clientY);});
-  window.addEventListener('mouseup',()=>{dragging=false;});
+  window.addEventListener('mouseup',()=>{if(dragging&&isAdmin){sitePhotos.bioPos={...bioPhotoPos};saveSettings();}dragging=false;});
   img.addEventListener('touchstart',e=>{
     const t=e.touches[0];dragging=true;startX=t.clientX;startY=t.clientY;startPos={...bioPhotoPos};
   },{passive:true});
   window.addEventListener('touchmove',e=>{
     if(!dragging)return;const t=e.touches[0];move(t.clientX,t.clientY);
   },{passive:true});
-  window.addEventListener('touchend',()=>{dragging=false;});
+  window.addEventListener('touchend',()=>{if(dragging&&isAdmin){sitePhotos.bioPos={...bioPhotoPos};saveSettings();}dragging=false;});
 }
 initBioPhotoDrag();
 
 /* ======= HERO PHOTO ======= */
 function handleHero(e){
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=ev=>{
-    const img=gi('hero-photo');img.src=ev.target.result;img.style.display='block';gi('hero-photo-ph').style.display='none';
-    enableDrag(img);
-    const ap=gi('hero-prev-ap');if(ap){ap.src=ev.target.result;ap.style.display='block';gi('hero-ph-ap').style.display='none';}
-  };r.readAsDataURL(f);
+  uploadFromInput(e).then(url=>{
+    if(!url)return;
+    sitePhotos.hero=url;sitePhotos.heroPos=30;
+    showPhoto('hero-photo','hero-photo-ph',url);
+    showPhoto('hero-prev-ap','hero-ph-ap',url);
+    gi('hero-photo').style.objectPosition='center 30%';
+    saveSettingsNow();
+  });
 }
 function handleHeroPanel(e){handleHero(e)}
 /* ======= GRIEF IMAGE ======= */
 function handleGriefImg(e){
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=ev=>{
-    S['grief-img']=ev.target.result;
-    const img=gi('grief-img');img.src=ev.target.result;img.style.display='block';
-    gi('grief-img-ph').style.display='none';
-  };r.readAsDataURL(f);
+  uploadFromInput(e).then(url=>{
+    if(!url)return;
+    S['grief-img']=url;
+    showPhoto('grief-img','grief-img-ph',url);
+    saveSettingsNow();
+  });
 }
-function enableDrag(img){
-  let drag=false,sy=0,sp=30,pos=30;
-  img.style.objectPosition=`center ${pos}%`;
-  img.addEventListener('mousedown',e=>{if(!isAdmin)return;drag=true;sy=e.clientY;sp=pos;img.classList.add('dragging');e.preventDefault();});
-  document.addEventListener('mousemove',e=>{if(!drag)return;const d=(e.clientY-sy)/img.offsetHeight*100;pos=Math.min(100,Math.max(0,sp+d));img.style.objectPosition=`center ${pos}%`;});
-  document.addEventListener('mouseup',()=>{drag=false;img.classList.remove('dragging');});
-}
+/* Admin can drag the hero photo vertically to adjust its framing. */
+(function enableHeroDrag(){
+  const img=gi('hero-photo');if(!img)return;
+  let drag=false,sy=0,sp=30;
+  img.addEventListener('mousedown',e=>{if(!isAdmin)return;drag=true;sy=e.clientY;sp=sitePhotos.heroPos;img.classList.add('dragging');e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!drag)return;const d=(e.clientY-sy)/img.offsetHeight*100;sitePhotos.heroPos=Math.min(100,Math.max(0,sp+d));img.style.objectPosition=`center ${sitePhotos.heroPos}%`;});
+  document.addEventListener('mouseup',()=>{if(drag){saveSettings();}drag=false;img.classList.remove('dragging');});
+})();
 function prevImg(input,prevId,phId,dataId){
   const f=input.files[0];if(!f)return;
   const r=new FileReader();r.onload=ev=>{
@@ -1555,7 +1598,10 @@ const EM={
   'cta-p':{lbl:'متن CTA',t:'textarea',g:()=>S['cta-p'],s:v=>{S['cta-p']=v;setText('cta-p',v)}},
   'nl-h':{lbl:'عنوان خبرنامه',t:'input',g:()=>S['nl-h'],s:v=>{S['nl-h']=v;setText('nl-h',v)}},
   'nl-p':{lbl:'متن خبرنامه',t:'textarea',g:()=>S['nl-p'],s:v=>{S['nl-p']=v;setText('nl-p',v)}},
-  headline:{lbl:'تیتر',t:'headline',g:()=>({h1:S.h1,hem:S.hem,h2:S.h2}),s:v=>{S.h1=v.h1;S.hem=v.hem;S.h2=v.h2;setText('h-l1',v.h1);setText('h-em',v.hem);setText('h-l2',v.h2)}},
+  headline:{lbl:'تیتر',t:'headline',g:()=>({h1:S.h1.trim(),hem:S.hem.trim(),h2:S.h2.trim()}),s:v=>{
+    /* keep a space on each side of the highlighted word; the edit fields trim them */
+    const h1=(v.h1||'').trim(),hem=(v.hem||'').trim(),h2=(v.h2||'').trim();
+    S.h1=h1?h1+' ':'';S.hem=hem;S.h2=h2?' '+h2:'';setText('h-l1',S.h1);setText('h-em',S.hem);setText('h-l2',S.h2)}},
   'tg-text':{lbl:'متن صفحه رزرو تلگرام',t:'textarea',g:()=>S['tg-text'],s:v=>{S['tg-text']=v;setText('tg-text',v)}},
   'tg-id':{lbl:'آیدی تلگرام',t:'input',g:()=>S['tg-id'],s:v=>{S['tg-id']=v;setText('tg-id-box',v)}},
   'tg-h':{lbl:'عنوان صفحه رزرو تلگرام',t:'input',g:()=>S['tg-h'],s:v=>{S['tg-h']=v;setText('tg-h',v)}},
@@ -1589,46 +1635,48 @@ function saveEdit(){
     const m=EM[editTarget.key];
     if(editTarget.key==='headline')m.s({h1:gv('mv-h1'),hem:gv('mv-hem'),h2:gv('mv-h2')});
     else m.s(gv('mv'));
+    saveSettingsNow();
   } else if(t==='dp'){
     const item=getDpItem(editTarget.dpType,editTarget.dpId);
-    if(item){item[editTarget.k]=gv('mv');setText('dp-'+editTarget.field,item[editTarget.k]);renderBooks();renderArticles();renderPsychoHistory();renderWorkshops();renderFilms();}
+    if(item){item[editTarget.k]=gv('mv');saveItem(COL_OF[editTarget.dpType],item);setText('dp-'+editTarget.field,item[editTarget.k]);renderBooks();renderArticles();renderPsychoHistory();renderWorkshops();renderFilms();}
   } else if(t==='bio'){
     const s=bioSections[editTarget.i];
     if(editTarget.field==='title')s.t=gv('mv');else s.p=gv('mv');
+    saveSettingsNow();
     renderBioContent();
   } else if(t==='book'){
     const b=books.find(x=>x.id===editTarget.id);
     b.title=gv('mv-title');b.author=gv('mv-author');b.cat=gv('mv-cat');b.desc=gv('mv-desc');b.full=gv('mv-full');
     const ni=gv('mv-img');if(ni)b.img=ni;
-    fbSet('books',b);
+    saveItem('books',b);
     renderBooks();renderAPBooks();
     if(dpCurrent&&dpCurrent.type==='book'&&dpCurrent.id===b.id)openDp('book',b.id);
   } else if(t==='film'){
     const f=films.find(x=>x.id===editTarget.id);
     f.title=gv('mv-title');f.author=gv('mv-author');f.cat=gv('mv-cat');f.desc=gv('mv-desc');f.full=gv('mv-full');
     const ni=gv('mv-img');if(ni)f.img=ni;
-    fbSet('films',f);
+    saveItem('films',f);
     renderFilms();renderAPFilms();
     if(dpCurrent&&dpCurrent.type==='film'&&dpCurrent.id===f.id)openDp('film',f.id);
   } else if(t==='article'){
     const a=articles.find(x=>x.id===editTarget.id);
     a.title=gv('mv-title');a.date=gv('mv-date');a.summary=gv('mv-desc');a.full=gv('mv-full');a.link=gv('mv-link');
     const ni=gv('mv-img');if(ni)a.img=ni;
-    fbSet('articles',a);
+    saveItem('articles',a);
     renderArticles();renderAPArticles();
     if(dpCurrent&&dpCurrent.type==='article'&&dpCurrent.id===a.id)openDp('article',a.id);
   } else if(t==='history'){
     const a=psychoHistory.find(x=>x.id===editTarget.id);
     a.title=gv('mv-title');a.date=gv('mv-date');a.summary=gv('mv-desc');a.full=gv('mv-full');a.link=gv('mv-link');
     const ni=gv('mv-img');if(ni)a.img=ni;
-    fbSet('psychoHistory',a);
+    saveItem('psychoHistory',a);
     renderPsychoHistory();renderAPPsychoHistory();
     if(dpCurrent&&dpCurrent.type==='history'&&dpCurrent.id===a.id)openDp('history',a.id);
   } else if(t==='workshop'){
     const w=workshops.find(x=>x.id===editTarget.id);
     w.title=gv('mv-title');w.author=gv('mv-author');w.cat=gv('mv-cat');w.desc=gv('mv-desc');w.full=gv('mv-full');
     const ni=gv('mv-img');if(ni)w.img=ni;
-    const{registrations,...wRest}=w;fbSet('workshops',wRest);
+    saveItem('workshops',w);
     renderWorkshops();renderAPWorkshops();
     if(dpCurrent&&dpCurrent.type==='workshop'&&dpCurrent.id===w.id)openDp('workshop',w.id);
   } else if(t==='new'){
@@ -1638,31 +1686,32 @@ function saveEdit(){
     const img=gv('mv-img');
     if(type==='book'){
       const b={id:Date.now(),title,author:gv('mv-author'),cat:gv('mv-cat'),desc,full:gv('mv-full'),img};
-      books.push(b);fbSet('books',b);
+      books.push(b);saveItem('books',b);
       renderBooks();renderAPBooks();
     } else if(type==='article'){
       const a={id:Date.now(),title,date:gv('mv-date'),summary:desc,full:gv('mv-full'),link:gv('mv-link'),img};
-      articles.unshift(a);fbSet('articles',a);
+      articles.unshift(a);saveItem('articles',a);
       renderArticles();renderAPArticles();
     } else if(type==='history'){
       const a={id:Date.now(),title,date:gv('mv-date'),summary:desc,full:gv('mv-full'),link:gv('mv-link'),img};
-      psychoHistory.unshift(a);fbSet('psychoHistory',a);
+      psychoHistory.unshift(a);saveItem('psychoHistory',a);
       renderPsychoHistory();renderAPPsychoHistory();
     } else if(type==='workshop'){
       const w={id:Date.now(),title,author:gv('mv-author'),cat:gv('mv-cat'),desc,full:gv('mv-full'),img,regQuestions:[],registrations:[],regOpen:true,offlineEnabled:false,offlinePrice:'',offlineVideos:[]};
       workshops.push(w);
-      const{registrations,...wRest}=w;fbSet('workshops',wRest);
+      saveItem('workshops',w);
       renderWorkshops();renderAPWorkshops();
     } else if(type==='film'){
       const f={id:Date.now(),title,author:gv('mv-author'),cat:gv('mv-cat'),desc,full:gv('mv-full'),img};
-      films.push(f);fbSet('films',f);
+      films.push(f);saveItem('films',f);
       renderFilms();renderAPFilms();
     }
   } else if(t==='wsettings'){
+    if(wsUploading){alert('آپلود ویدیوها هنوز تمام نشده است. لطفاً تا پایان آپلود صبر کنید.');return;}
     const w=workshops.find(x=>x.id===editTarget.wid);
     if(w){
       w.regOpen=wsDraft.regOpen;w.offlineEnabled=wsDraft.offlineEnabled;w.offlinePrice=wsDraft.offlinePrice;w.offlineVideos=wsDraft.offlineVideos;
-      const{registrations,...wRest}=w;fbSet('workshops',wRest);
+      saveItem('workshops',w);
       renderWorkshops();renderAPWorkshops();
       if(dpCurrent&&dpCurrent.type==='workshop'&&dpCurrent.id===w.id)openDp('workshop',w.id);
     }
@@ -1705,12 +1754,12 @@ function renderAPBooks(){
 function addBook(){
   const t=gv('b-title'),d=gv('b-desc'),img=gv('b-img-d');if(!t||!d){alert('عنوان و خلاصه الزامی');return}
   const b={id:Date.now(),title:t,author:gv('b-author'),cat:gv('b-cat'),desc:d,full:gv('b-full'),img};
-  books.push(b);fbSet('books',b);
+  books.push(b);saveItem('books',b);
   ['b-title','b-author','b-cat','b-desc','b-full','b-img-d'].forEach(id=>{const el=gi(id);if(el)el.value='';});
   gi('b-img-prev').style.display='none';gi('b-img-ph').style.display='flex';
   renderBooks();renderAPBooks();alert('کتاب اضافه شد!');
 }
-function delBook(id){if(confirm('حذف شود؟')){books=books.filter(b=>b.id!==id);fbDelete('books',id);renderBooks();renderAPBooks();}}
+function delBook(id){if(confirm('حذف شود؟')){books=books.filter(b=>b.id!==id);deleteItem('books',id);renderBooks();renderAPBooks();}}
 
 /* ======= FILMS ======= */
 function renderFilms(){
@@ -1741,12 +1790,12 @@ function renderAPFilms(){
 function addFilm(){
   const t=gv('f-title'),d=gv('f-desc'),img=gv('f-img-d');if(!t||!d){alert('عنوان و خلاصه الزامی');return}
   const f={id:Date.now(),title:t,author:gv('f-author'),cat:gv('f-cat'),desc:d,full:gv('f-full'),img};
-  films.push(f);fbSet('films',f);
+  films.push(f);saveItem('films',f);
   ['f-title','f-author','f-cat','f-desc','f-full','f-img-d'].forEach(id=>{const el=gi(id);if(el)el.value='';});
   gi('f-img-prev').style.display='none';gi('f-img-ph').style.display='flex';
   renderFilms();renderAPFilms();alert('تحلیل فیلم اضافه شد!');
 }
-function delFilm(id){if(confirm('حذف شود؟')){films=films.filter(f=>f.id!==id);fbDelete('films',id);renderFilms();renderAPFilms();}}
+function delFilm(id){if(confirm('حذف شود؟')){films=films.filter(f=>f.id!==id);deleteItem('films',id);renderFilms();renderAPFilms();}}
 
 /* ======= ARTICLES ======= */
 function renderArticles(){
@@ -1777,12 +1826,12 @@ function renderAPArticles(){
 function addArticle(){
   const t=gv('a-title'),s=gv('a-summary'),img=gv('a-img-d');if(!t||!s){alert('عنوان و خلاصه الزامی');return}
   const a={id:Date.now(),title:t,date:gv('a-date'),summary:s,full:gv('a-full'),link:gv('a-link'),img};
-  articles.unshift(a);fbSet('articles',a);
+  articles.unshift(a);saveItem('articles',a);
   ['a-title','a-date','a-summary','a-full','a-link','a-img-d'].forEach(id=>{const el=gi(id);if(el)el.value='';});
   gi('a-img-prev').style.display='none';gi('a-img-ph').style.display='flex';
   renderArticles();renderAPArticles();alert('مقاله اضافه شد!');
 }
-function delArticle(id){if(confirm('حذف شود؟')){articles=articles.filter(a=>a.id!==id);fbDelete('articles',id);renderArticles();renderAPArticles();}}
+function delArticle(id){if(confirm('حذف شود؟')){articles=articles.filter(a=>a.id!==id);deleteItem('articles',id);renderArticles();renderAPArticles();}}
 
 /* ======= PSYCHO HISTORY ======= */
 function renderPsychoHistory(){
@@ -1813,12 +1862,12 @@ function renderAPPsychoHistory(){
 function addPsychoHistory(){
   const t=gv('h-title'),s=gv('h-summary'),img=gv('h-img-d');if(!t||!s){alert('عنوان و خلاصه الزامی');return}
   const a={id:Date.now(),title:t,date:gv('h-date'),summary:s,full:gv('h-full'),link:gv('h-link'),img};
-  psychoHistory.unshift(a);fbSet('psychoHistory',a);
+  psychoHistory.unshift(a);saveItem('psychoHistory',a);
   ['h-title','h-date','h-summary','h-full','h-link','h-img-d'].forEach(id=>{const el=gi(id);if(el)el.value='';});
   gi('h-img-prev').style.display='none';gi('h-img-ph').style.display='flex';
   renderPsychoHistory();renderAPPsychoHistory();alert('رویداد اضافه شد!');
 }
-function delPsychoHistory(id){if(confirm('حذف شود؟')){psychoHistory=psychoHistory.filter(a=>a.id!==id);fbDelete('psychoHistory',id);renderPsychoHistory();renderAPPsychoHistory();}}
+function delPsychoHistory(id){if(confirm('حذف شود؟')){psychoHistory=psychoHistory.filter(a=>a.id!==id);deleteItem('psychoHistory',id);renderPsychoHistory();renderAPPsychoHistory();}}
 
 /* ======= WORKSHOPS ======= */
 function renderWorkshops(){
@@ -1919,9 +1968,6 @@ function renderCompletedSection(w){
     </div>
   </div>`;
 }
-function fbSetReg(wid,r){
-  return db.collection('workshops').doc(String(wid)).collection('registrations').doc(String(r.id)).set(r).catch(e=>console.error('fbSetReg',e));
-}
 function finalizeReg(wid,rid){
   const w=workshops.find(x=>x.id===wid);if(!w)return;
   const r=(w.registrations||[]).find(x=>x.id===rid);if(!r)return;
@@ -1929,7 +1975,7 @@ function finalizeReg(wid,rid){
   const infoEl=gi('info-'+rid);const info=infoEl?infoEl.value.trim():'';
   if(!link||!info){alert('لطفاً لینک جلسه و جزئیات (شرایط، تاریخ، ساعت) را وارد کنید.');return;}
   r.sessionLink=link;r.sessionInfo=info;r.status='finalized';
-  fbSetReg(wid,r);
+  updateReg(wid,r);
   renderRegList(wid);renderAPWorkshops();
   alert('اطلاعات جلسه ذخیره شد و اکنون در صفحه پیگیری ثبت‌نام برای کاربر نمایش داده می‌شود.');
 }
@@ -1938,7 +1984,7 @@ function approveReg(wid,rid){
   const r=(w.registrations||[]).find(x=>x.id===rid);if(!r)return;
   if(!confirm('این درخواست تایید شود؟ کاربر برای پرداخت به صفحه پیگیری ثبت‌نام هدایت می‌شود.'))return;
   r.status='approved';
-  fbSetReg(wid,r);
+  updateReg(wid,r);
   renderRegList(wid);renderAPWorkshops();setTimeout(()=>toggleRegList(wid),0);
 }
 function rejectReg(wid,rid){
@@ -1946,26 +1992,26 @@ function rejectReg(wid,rid){
   const r=(w.registrations||[]).find(x=>x.id===rid);if(!r)return;
   if(!confirm('این درخواست رد شود؟'))return;
   r.status='rejected';
-  fbSetReg(wid,r);
+  updateReg(wid,r);
   renderRegList(wid);renderAPWorkshops();
 }
 function deleteReg(wid,rid){
   const w=workshops.find(x=>x.id===wid);if(!w)return;
   if(!confirm('این ثبت‌نام حذف شود؟'))return;
   w.registrations=(w.registrations||[]).filter(x=>x.id!==rid);
-  db.collection('workshops').doc(String(wid)).collection('registrations').doc(String(rid)).delete().catch(e=>console.error('deleteReg',e));
+  api('DELETE',`/api/workshops/${wid}/registrations/${rid}`).catch(apiFail);
   renderRegList(wid);renderAPWorkshops();
 }
 function addWorkshop(){
   const t=gv('w-title'),d=gv('w-desc'),img=gv('w-img-d');if(!t||!d){alert('عنوان و خلاصه الزامی');return}
   const w={id:Date.now(),title:t,author:gv('w-author'),cat:gv('w-cat'),desc:d,full:gv('w-full'),img,regQuestions:[],registrations:[],regOpen:true,offlineEnabled:false,offlinePrice:'',offlineVideos:[]};
   workshops.push(w);
-  const{registrations,...wRest}=w;fbSet('workshops',wRest);
+  saveItem('workshops',w);
   ['w-title','w-author','w-cat','w-desc','w-full','w-img-d'].forEach(id=>{const el=gi(id);if(el)el.value='';});
   gi('w-img-prev').style.display='none';gi('w-img-ph').style.display='flex';
   renderWorkshops();renderAPWorkshops();alert('کارگاه اضافه شد!');
 }
-function delWorkshop(id){if(confirm('حذف شود؟ تمام ثبت‌نام‌های این کارگاه نیز حذف می‌شوند.')){workshops=workshops.filter(w=>w.id!==id);fbDelete('workshops',id);renderWorkshops();renderAPWorkshops();}}
+function delWorkshop(id){if(confirm('حذف شود؟ تمام ثبت‌نام‌های این کارگاه نیز حذف می‌شوند.')){workshops=workshops.filter(w=>w.id!==id);deleteItem('workshops',id);renderWorkshops();renderAPWorkshops();}}
 
 /* ======= WORKSHOP REGISTRATION / OFFLINE SETTINGS (admin) ======= */
 let wsDraft=null;
@@ -1992,11 +2038,16 @@ function renderWsSettingsDraft(){
     <input type="file" id="ws-video-f" accept="video/*" multiple onchange="wsAddVideos(event)"/>
   </div>`:''}`;
 }
+let wsUploading=0;
 function wsAddVideos(e){
-  const files=[...e.target.files];
+  const files=[...e.target.files];e.target.value='';
+  const draft=wsDraft;
   files.forEach(f=>{
-    const url=URL.createObjectURL(f);
-    wsDraft.offlineVideos.push({id:Date.now()+Math.random().toString(36).slice(2,6),name:f.name,src:url});
+    const v={id:Date.now()+Math.random().toString(36).slice(2,6),name:f.name+' (در حال آپلود...)',src:''};
+    draft.offlineVideos.push(v);wsUploading++;
+    uploadFile(f).then(url=>{v.src=url;v.name=f.name;})
+      .catch(err=>{draft.offlineVideos.splice(draft.offlineVideos.indexOf(v),1);apiFail(err);})
+      .finally(()=>{wsUploading--;if(wsDraft===draft)renderWsSettingsDraft();});
   });
   renderWsSettingsDraft();
 }
@@ -2061,7 +2112,7 @@ saveEdit=function(){
     const w=workshops.find(x=>x.id===editTarget.wid);
     if(w){
       w.regQuestions=qBuilderDraft.filter(q=>q.label&&q.label.trim()).map(q=>({...q,options:(q.options||[]).filter(o=>o&&o.trim())}));
-      const{registrations,...wRest}=w;fbSet('workshops',wRest);
+      saveItem('workshops',w);
     }
     closeModal();
     return;
@@ -2082,17 +2133,18 @@ function renderAPGrief(){
 }
 function submitGrief(){
   const name=gi('grief-name').value||'ناشناس';const text=gi('grief-text').value.trim();if(!text){alert('متن را بنویسید');return}
-  const g={id:Date.now(),name,text,reply:'',replied:false,showPending:false};
-  grief.push(g);fbSet('grief',g);
-  gi('grief-name').value='';gi('grief-text').value='';gi('grief-ok').classList.remove('hidden');setTimeout(()=>gi('grief-ok').classList.add('hidden'),4000);renderGrief();
+  api('POST','/api/grief',{name,text}).then(()=>{
+    gi('grief-name').value='';gi('grief-text').value='';gi('grief-ok').classList.remove('hidden');setTimeout(()=>gi('grief-ok').classList.add('hidden'),4000);
+    if(isAdmin)loadAll();
+  }).catch(e=>alert('ارسال پیام انجام نشد. لطفاً دوباره امتحان کنید.\n'+(e.message||'')));
 }
 function replyGrief(id){
   const rep=gi('rep-'+id).value.trim();if(!rep){alert('پاسخ را وارد کنید');return}
   const g=grief.find(x=>x.id===id);g.reply=rep;g.replied=true;
-  fbSet('grief',g);
+  saveItem('grief',g);
   renderAPGrief();renderGrief();
 }
-function delGrief(id){if(confirm('حذف شود؟')){grief=grief.filter(g=>g.id!==id);fbDelete('grief',id);renderAPGrief();renderGrief();}}
+function delGrief(id){if(confirm('حذف شود؟')){grief=grief.filter(g=>g.id!==id);deleteItem('grief',id);renderAPGrief();renderGrief();}}
 /* ======= WORKSHOP REGISTRATION (public form + submit) ======= */
 function openRegisterForm(){
   if(!dpCurrent||dpCurrent.type!=='workshop'){alert('خطا: کارگاهی انتخاب نشده است.');return;}
@@ -2161,17 +2213,20 @@ function submitRegistration(){
     }
     return {q:q.label,a};
   });
-  if(!w.registrations)w.registrations=[];
-  const r={id:Date.now(),name,email,phone,answers,status:'pending',sessionLink:'',sessionInfo:''};
-  w.registrations.push(r);
-  fbSetReg(w.id,r);
+  const btn=gi('reg-submit-btn');
+  btn.disabled=true;btn.style.opacity='.5';btn.textContent='در حال ارسال...';
+  api('POST',`/api/workshops/${w.id}/registrations`,{name,email,phone,answers}).then(()=>{
+  if(isAdmin)loadAll();
   gi('register-page-body').innerHTML=`<div class="reg-success">
     <div class="ico">✓</div>
     <h2>درخواست شما ثبت شد</h2>
     <p>درخواست ثبت‌نام شما در «${esc(w.title)}» دریافت شد. دکتر یوسفی پس از بررسی، از طریق ایمیل (${esc(email)}) یا تماس با شماره (${esc(phone)}) نتیجه را به اطلاع شما خواهد رساند.</p>
     <p style="margin-top:1rem;font-weight:600">برای پیگیری وضعیت ثبت‌نام خود، لطفاً با ادمین تلگرام @admin_Drshahabyousefi پیام دهید.</p>
   </div>`;
-  renderAPWorkshops();
+  }).catch(e=>{
+    btn.textContent='ارسال درخواست ثبت‌نام';checkRegFormValid();
+    alert('ارسال ثبت‌نام انجام نشد. لطفاً دوباره امتحان کنید.\n'+(e.message||''));
+  });
 }
 
 function markPaid(wid,rid){
@@ -2179,7 +2234,7 @@ function markPaid(wid,rid){
   const r=(w.registrations||[]).find(x=>x.id===rid);if(!r)return;
   if(!confirm('آیا رسید واریزی این متقاضی از طریق تلگرام دریافت و تایید شده است؟'))return;
   r.status='paid';
-  fbSetReg(wid,r);
+  updateReg(wid,r);
   renderRegList(wid);renderAPWorkshops();
 }
 
@@ -2192,18 +2247,18 @@ function loadSiteForm(){
   sv('s-payinfo',S.paymentInstructions);
   bioSections.forEach((s,i)=>{sv('bio-t'+(i+1),s.t);sv('bio-p'+(i+1),s.p);});
 }
-function savePayInfo(){S.paymentInstructions=gv('s-payinfo');alert('ذخیره شد!');}
-function saveHero(){S.eyebrow=gv('s-eyebrow');S.h1=gv('s-h1');S.hem=gv('s-hem');S.h2=gv('s-h2');S.sub=gv('s-sub');S.cta=gv('s-cta');setText('hero-eyebrow',S.eyebrow);setText('h-l1',S.h1);setText('h-em',S.hem);setText('h-l2',S.h2);setText('hero-sub',S.sub);setText('hero-cta-btn',S.cta);alert('ذخیره شد!');}
-function saveAbout(){S['about-h']=gv('s-about-h');S['about-p1']=gv('s-about-p1');S['about-p2']=gv('s-about-p2');if(S['about-h'])setText('about-heading',S['about-h']);if(S['about-p1'])setText('about-p1',S['about-p1']);if(S['about-p2'])setText('about-p2',S['about-p2']);alert('ذخیره شد!');}
+function savePayInfo(){S.paymentInstructions=gv('s-payinfo');saveSettingsNow().then(ok=>{if(ok)alert('ذخیره شد!');});}
+function saveHero(){S.eyebrow=gv('s-eyebrow');EM.headline.s({h1:gv('s-h1'),hem:gv('s-hem'),h2:gv('s-h2')});S.sub=gv('s-sub');S.cta=gv('s-cta');setText('hero-eyebrow',S.eyebrow);setText('hero-sub',S.sub);setText('hero-cta-btn',S.cta);saveSettingsNow().then(ok=>{if(ok)alert('ذخیره شد!');});}
+function saveAbout(){S['about-h']=gv('s-about-h');S['about-p1']=gv('s-about-p1');S['about-p2']=gv('s-about-p2');if(S['about-h'])setText('about-heading',S['about-h']);if(S['about-p1'])setText('about-p1',S['about-p1']);if(S['about-p2'])setText('about-p2',S['about-p2']);saveSettingsNow().then(ok=>{if(ok)alert('ذخیره شد!');});}
 function saveFooter(){
   S.tg=gv('s-tg');S.li=gv('s-li');S.ig=gv('s-ig');
   const tg=gi('lnk2-tg'),li=gi('lnk2-li'),ig=gi('lnk2-ig');
   if(tg)tg.href=S.tg||'#';if(li)li.href=S.li||'#';if(ig)ig.href=S.ig||'#';
-  alert('ذخیره شد!');
+  saveSettingsNow().then(ok=>{if(ok)alert('ذخیره شد!');});
 }
 function saveTgUrl(){
   S['tg-id-url']=gv('s-tgurl');
-  alert('ذخیره شد!');
+  saveSettingsNow().then(ok=>{if(ok)alert('ذخیره شد!');});
 }
 
 /* ======= HELPERS ======= */
@@ -2214,10 +2269,11 @@ function setText(id,v){const el=gi(id);if(el)el.textContent=v}
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
 /* INIT */
+syncSettingsFromPage();
+applySettings(null);
 setNotesReadonly();
 renderAll();
-loadAllFromFirestore();
-(function(){const tg=gi('lnk2-tg'),li=gi('lnk2-li'),ig=gi('lnk2-ig');if(tg)tg.href=S.tg;if(li)li.href=S.li;if(ig)ig.href=S.ig;})();
+loadAll();
 </script>
 </body>
 </html>
